@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rivas visits</title>
+<style>
+:root { color-scheme: dark } * { margin: 0; box-sizing: border-box }
+body { min-height: 100svh; display: grid; place-content: center; background: #2b2a33; color: #f3f1ec; font: 17px/1.4 -apple-system, system-ui, sans-serif; padding: 24px }
+main { width: min(340px, 86vw) } #opened { font-size: 88px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums }
+h1 { font-size: 17px; font-weight: 500; color: #b9b6c2; margin: 6px 0 32px } dl { display: grid; grid-template-columns: 1fr auto; row-gap: 14px } dt { color: #b9b6c2 } dd { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600 }
+p { margin-top: 32px; font-size: 14px; color: #a19eac }
+</style>
+<main>
+<div id="opened">0</div>
+<h1>times opened</h1>
+<dl><dt>Saw the map load</dt><dd id="shown">0</dd><dt>Stayed over a minute</dt><dd id="minute">0</dd><dt>From X</dt><dd id="from-x">0</dd><dt>On a phone</dt><dd id="phone">0</dd><dt>On a computer</dt><dd id="computer">0</dd></dl>
+<p id="when">Loading</p>
+</main>
+<script>
+const names = ['opened', 'shown', 'minute', 'from-x', 'phone', 'computer'], say = document.getElementById('when')
+async function read() { let ok = true; await Promise.all(names.map(async n => { try { const r = await fetch('https://abacus.jasoncameron.dev/get/huveeau-rivas-3d/' + n, { cache: 'no-store', credentials: 'omit' }); if (r.status === 404) return; document.getElementById(n).textContent = (await r.json()).value.toLocaleString('en') } catch { ok = false } })); say.textContent = ok ? 'Updated ' + new Date().toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false }) : 'No connection to the counter, trying again' }
+read(); setInterval(() => document.hidden || read(), 20000); document.addEventListener('visibilitychange', () => document.hidden || read())
+</script>

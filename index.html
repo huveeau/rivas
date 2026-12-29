@@ -57,7 +57,8 @@ footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 26px max(16px, 
 <label>Moving water<input id="flow" type="checkbox" role="switch" checked></label>
 </div>
 <div id="wait" role="status"><i><b></b></i><p>Opening Rivas</p></div>
-<footer id="credit"><a href="https://x.com/huveeau">@huveeau</a> Design and code © 2026, all rights reserved. Map data: © OpenStreetMap contributors. CC BY 4.0 scne.es (Instituto Geográfico Nacional). Copernicus DEM (ESA, DLR, Airbus). ESA WorldCover 2021.</footer>
+<footer id="credit"><a href="https://x.com/huveeau">@huveeau</a> Design and code © 2026, all rights reserved. Map data: © OpenStreetMap contributors. CC BY 4.0 scne.es (Instituto Geográfico Nacional). Copernicus DEM (ESA, DLR, Airbus). ESA WorldCover 2021. Visits are counted without cookies.</footer>
 <script type="module" src="a.js"></script>
+<script>(()=>{const o=location.search.slice(1);if(location.hostname!=="huveeau.github.io"||["me","test"].includes(o))return;const e=n=>fetch("https://abacus.jasoncameron.dev/hit/huveeau-rivas-3d/"+n,{mode:"no-cors",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",keepalive:!0}).catch(()=>{});e("opened"),e(matchMedia("(pointer: coarse)").matches?"phone":"computer"),(o==="2"||/^https?:\/\/(t\.co|x\.com|twitter\.com)\//.test(document.referrer))&&e("from-x");let t=!1,r=0;const c=setInterval(()=>{!t&&window.city?.times?.ready&&(t=!0,e("shown")),t&&!document.hidden&&++r===60&&(e("minute"),clearInterval(c))},1e3)})();</script>
 </body>
 </html>
