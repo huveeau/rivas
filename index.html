@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Copyright 2026. All rights reserved. -->
+<html lang="en" data-place="rivas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="A real town next to Madrid, rebuilt in 3D. Fly around it.">
+<meta property="og:title" content="Rivas in 3D">
+<meta property="og:description" content="A real town next to Madrid, rebuilt in 3D. Fly around it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huveeau.github.io/rivas/">
+<meta property="og:image" content="https://huveeau.github.io/rivas/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@huveeau">
+<meta name="theme-color" content="#2b2a35">
+<title>Rivas in 3D</title>
+<link rel="modulepreload" href="a.js">
+<style>
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #2b2a35; color: #f6f2ea; font: 500 14px/1.35 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100% }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; opacity: 0; transition: opacity .7s cubic-bezier(.2, .6, .2, 1) }
+.there canvas { opacity: 1 } .held canvas { cursor: grabbing } .fixed canvas { width: auto; height: auto; inset: 0 auto auto 0 }
+.glass { background: rgb(30 29 38 / .62); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 0 0 .5px rgb(255 255 255 / .14), 0 6px 22px rgb(0 0 0 / .22) }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent } button:focus-visible { outline: 2px solid #fff; outline-offset: -3px }
+nav { position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; transition: opacity .4s .3s } nav button { width: 44px; height: 44px; display: grid; place-items: center } nav button + button { border-top: .5px solid rgb(255 255 255 / .14) }
+@media (hover: hover) { nav button:hover, nav [aria-expanded=true], #light button:not([aria-checked=true]):hover { background: rgb(255 255 255 / .09) } }
+#light { position: fixed; left: max(16px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); display: flex; padding: 3px; border-radius: 14px; transition: opacity .4s .3s } #light button { height: 38px; padding: 0 14px; border-radius: 11px; color: rgb(246 242 234 / .78) } #light button[aria-checked=true] { background: rgb(255 255 255 / .17); color: #fff }
+#options { position: fixed; right: calc(max(16px, env(safe-area-inset-right)) + 52px); top: max(16px, env(safe-area-inset-top)); width: 236px; padding: 4px 0; border-radius: 14px; transform-origin: 100% 0; transition: opacity .16s ease-out, transform .16s ease-out } #options[inert] { opacity: 0; transform: scale(.96); pointer-events: none }
+#sky { display: flex; margin: 4px 8px 6px; padding: 2px; border-radius: 11px; background: rgb(255 255 255 / .08) } #sky button { flex: 1; height: 36px; padding: 0; border-radius: 9px; font-size: 14px; color: rgb(246 242 234 / .78) } #sky button[aria-checked=true] { background: rgb(255 255 255 / .17); color: #fff }
+#spots { display: grid; grid-template-columns: 1fr 1fr; margin: 4px 8px 6px; gap: 2px; border-radius: 11px; background: rgb(255 255 255 / .08) } #spots button { height: 38px; padding: 0 8px; border-radius: 9px; font-size: 14px } @media (hover: hover) { #spots button:hover { background: rgb(255 255 255 / .09) } }
+#options label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px 0 14px; cursor: pointer; -webkit-tap-highlight-color: transparent } #options label + label { border-top: .5px solid rgb(255 255 255 / .14) }
+#options input { appearance: none; -webkit-appearance: none; flex: none; width: 44px; height: 26px; border-radius: 13px; background: rgb(255 255 255 / .2); position: relative; cursor: pointer; transition: background .18s } #options input::after { content: ""; position: absolute; left: 2px; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .18s cubic-bezier(.3, .7, .3, 1) } #options input:checked { background: #5fae62 } #options input:checked::after { transform: translateX(18px) } #options input:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+@media (max-width: 520px) { #options { top: calc(max(16px, env(safe-area-inset-top)) + 54px) } }
+footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 26px max(16px, env(safe-area-inset-right)) max(9px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); font-size: 11px; line-height: 1.4; color: rgb(255 255 255 / .9); text-shadow: 0 0 6px rgb(0 0 0 / .55), 0 0 2px rgb(0 0 0 / .5); background: linear-gradient(transparent, rgb(20 18 26 / .5)); pointer-events: none }
+#wait { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; transition: opacity .4s; pointer-events: none } #wait p { font-variant-numeric: tabular-nums; color: rgb(246 242 234 / .82) } #wait i { display: block; width: 180px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .16); overflow: hidden } #wait b { display: block; height: 100%; width: 100%; background: #f3c58d; transform: scaleX(0); transform-origin: 0 0; transition: transform .2s linear }
+.there #wait { opacity: 0 } .there.away canvas { opacity: 0; transition-duration: .25s } .there.away #wait { opacity: 1 } .away #wait i { visibility: hidden } body:not(.there) nav, body:not(.there) #light, .plain nav, .plain #light, .plain #options, .plain footer { opacity: 0; pointer-events: none }
+#speed { position: fixed; left: 16px; top: 74px; padding: 8px 12px; border-radius: 10px; font: 500 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre; pointer-events: none }
+@media (prefers-reduced-motion: reduce) { canvas, #wait, nav, #light, #options, #options input, #options input::after { transition: none } }
+#credit a { color: inherit; pointer-events: auto; margin-right: 4px }</style>
+</head>
+<body>
+<canvas id="map" tabindex="0" aria-label="Map of Rivas in three dimensions. Drag to move, turn with the right button or two fingers, zoom with the wheel or by pinching."></canvas>
+<div id="light" class="glass" role="radiogroup" aria-label="Time of day"><button role="radio" data-hour="day">Day</button><button role="radio" data-hour="evening">Evening</button><button role="radio" data-hour="night">Night</button></div>
+<nav class="glass" aria-label="Map">
+<button id="closer" aria-label="Closer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg></button>
+<button id="further" aria-label="Further away"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h12"/></svg></button>
+<button id="more" aria-label="What to show" aria-expanded="false" aria-controls="options"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h6M15 6h2M3 14h2M11 14h6"/><circle cx="12" cy="6" r="2.4"/><circle cx="8" cy="14" r="2.4"/></svg></button>
+<button id="north" aria-label="Turn to the north"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 1.5l4 9.5H7z" fill="#f4906f"/><path d="M11 20.5L7 11h8z" fill="currentColor" opacity=".8"/></svg></button>
+</nav>
+<div id="options" class="glass" inert>
+<div id="sky" role="radiogroup" aria-label="Weather"><button role="radio" data-sky="clear">Clear</button><button role="radio" data-sky="rain">Rain</button><button role="radio" data-sky="snow">Snow</button><button role="radio" data-sky="fog">Fog</button></div>
+<label>Names<input id="names" type="checkbox" role="switch" checked></label>
+<label>Leaves on the trees<input id="leaves" type="checkbox" role="switch" checked></label>
+<label>Moving traffic<input id="drive" type="checkbox" role="switch" checked></label>
+<label>Birds<input id="birds" type="checkbox" role="switch" checked></label>
+<label>Clouds<input id="clouds" type="checkbox" role="switch" checked></label>
+<label>Moving water<input id="flow" type="checkbox" role="switch" checked></label>
+</div>
+<div id="wait" role="status"><i><b></b></i><p>Opening Rivas</p></div>
+<footer id="credit"><a href="https://x.com/huveeau">@huveeau</a> Design and code © 2026, all rights reserved. Map data: © OpenStreetMap contributors. CC BY 4.0 scne.es (Instituto Geográfico Nacional). Copernicus DEM (ESA, DLR, Airbus). ESA WorldCover 2021.</footer>
+<script type="module" src="a.js"></script>
+</body>
+</html>
